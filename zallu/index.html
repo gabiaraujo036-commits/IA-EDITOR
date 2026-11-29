@@ -1,0 +1,237 @@
+<title>Zallu Joias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a small atelier, calm and discreet
+   IDEA the jeweler's bench: pieces resting on brown linen, like a kraft tag tied to each one
+   PICTURE a full-bleed brown linen scene with a draped chain, pendant, ring and earrings in gold line
+   COLOUR ground warm sand, ink deep cocoa, brown field, muted gold accent
+   TYPE Marcellus (engraved, jeweller's lettering) + Jost light
+   LAYOUT laptop: scene full-bleed, name in its quiet left corner; phone: name over scene, then pieces */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ece4,#1b130f);
+--ink:light-dark(#2e2019,#efe4d8);
+--soft:light-dark(#6f5646,#bba796);
+--field:light-dark(#4a3326,#2a1d16);
+--field2:light-dark(#5a3f2f,#33241b);
+--onfield:#f3e7da;
+--gold:light-dark(#b98f55,#d2ad74);
+--tile:light-dark(#e8ddd1,#251a14);
+--line:light-dark(#d6c7b7,#3c2c22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--field);color:var(--onfield);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--field);z-index:6}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-family:Marcellus,Georgia,serif;font-size:22px;letter-spacing:.18em;text-decoration:none}
+nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;background:var(--field);color:var(--onfield);min-height:min(88svh,760px);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:2;padding-block:clamp(48px,9vw,120px) 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px);max-width:620px}
+.hero h1{font-size:clamp(64px,11vw,132px);letter-spacing:.12em;line-height:1}
+.hero p{font-size:clamp(18px,1.8vw,21px);margin-top:18px;max-width:30ch;opacity:.92}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:400;font-size:16px;border:1px solid var(--gold);transition:background .2s}
+.btn.full{background:var(--gold);color:#2a1c14}
+.btn.full:hover{background:#cfa86e}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--soft);max-width:44ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.card .img{aspect-ratio:4/5;background:var(--tile);border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.card svg{width:78%;height:78%}
+.card h3{font-size:19px;margin-top:14px}
+.card .meta{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:15px;margin-top:4px}
+.card .price{color:var(--ink);white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:28px}
+.process{background:var(--tile)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
+.step svg{width:100%;height:120px;display:block;margin-bottom:18px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--soft);font-size:16px}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about .art{aspect-ratio:1;background:var(--field);border-radius:4px;overflow:hidden}
+.about .art svg{width:100%;height:100%;display:block}
+.about p{margin-top:18px;max-width:52ch}
+.about blockquote{font-family:Marcellus,Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin:28px 0 0;padding-left:20px;border-left:1px solid var(--gold)}
+.care .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px)}
+.care ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.care li{border-top:1px solid var(--line);padding-top:14px}
+.care li b{display:block;font-weight:500;margin-bottom:4px}
+.care li span{color:var(--soft);font-size:16px}
+.contact{background:var(--field);color:var(--onfield)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
+.contact p.lead{margin-top:16px;opacity:.88;max-width:42ch}
+.ways{margin-top:28px;display:grid;gap:14px}
+.ways div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(243,231,218,.2);padding-top:12px;flex-wrap:wrap}
+.ways span:first-child{opacity:.7}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--onfield);background:rgba(255,255,255,.06);border:1px solid rgba(243,231,218,.3);border-radius:4px;padding:12px 14px}
+select option{color:#2e2019}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+form .btn{justify-self:start;cursor:pointer;font-family:inherit}
+.ok{background:rgba(255,255,255,.07);border:1px solid var(--gold);border-radius:4px;padding:18px}
+footer{background:var(--field2);color:var(--onfield);font-size:15px;padding-block:28px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.85}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.care .in{grid-template-columns:1fr}}
+@media(max-width:700px){nav ul{display:none}.about .in,.contact .in{grid-template-columns:1fr}.about .art{aspect-ratio:4/3}.hero{min-height:640px}.hero .copy{padding-top:40px}}
+@media(max-width:480px){.care ul{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step svg{height:100px}}
+@media(prefers-reduced-motion:no-preference){.sway{transform-origin:900px -40px;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}}
+</style>
+
+<nav><div class="in">
+  <a class="logo" href="#inicio">ZALLU</a>
+  <ul><li><a href="#pecas">Peças</a></li><li><a href="#processo">Processo</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#cuidados">Cuidados</a></li><li><a href="#contato">Encomendas</a></li></ul>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <svg id="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  <div class="copy">
+    <h1>ZALLU</h1>
+    <p>Joias artesanais, feitas à mão, uma de cada vez. Peças simples para usar todo dia e guardar por muito tempo.</p>
+    <div class="btns"><a class="btn full" href="#pecas">Ver as peças</a><a class="btn ghost" href="#contato">Fazer uma encomenda</a></div>
+  </div>
+</header>
+
+<section class="band" id="pecas"><div class="in">
+  <div class="head"><h2>Peças do ateliê</h2><p>Cada joia é moldada e polida à mão. Por isso nenhuma sai exatamente igual à outra.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Nomes, materiais e preços desta página são exemplos para montar o site.</p>
+</div></section>
+
+<section class="band process" id="processo"><div class="in">
+  <h2>Como nasce uma peça</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band about" id="sobre"><div class="in">
+  <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" id="bench" aria-hidden="true"></svg></div>
+  <div>
+    <h2>Feita por quem desenha</h2>
+    <p>A Zallu é um ateliê pequeno. Quem desenha cada joia é a mesma pessoa que serra o metal, molda, solda e dá o polimento final na bancada.</p>
+    <p>Não existe linha de produção: as peças saem em pequenas quantidades e muitas são feitas sob encomenda, no tamanho e no gosto de quem vai usar.</p>
+    <blockquote>Joia boa é aquela que você esquece que está usando, até alguém perguntar de onde é.</blockquote>
+  </div>
+</div></section>
+
+<section class="band care" id="cuidados"><div class="in">
+  <div><h2>Cuidados com a sua joia</h2><p style="color:var(--soft);margin-top:16px;max-width:36ch">Um pouco de atenção mantém o brilho por anos.</p></div>
+  <ul>
+    <li><b>Tire antes da água</b><span>Banho, piscina e mar escurecem o metal mais rápido.</span></li>
+    <li><b>Perfume primeiro</b><span>Coloque a joia depois de perfume, creme e protetor.</span></li>
+    <li><b>Guarde separada</b><span>No saquinho de tecido que vem com a peça, longe de umidade.</span></li>
+    <li><b>Limpe com flanela</b><span>Um pano macio e seco devolve o brilho do dia a dia.</span></li>
+  </ul>
+</div></section>
+
+<section class="band contact" id="contato"><div class="in">
+  <div>
+    <h2>Encomendas</h2>
+    <p class="lead">Quer uma peça no seu tamanho, com outra pedra ou um nome gravado? Conte a ideia e a gente responde com prazo e valor.</p>
+    <div class="ways">
+      <div><span>WhatsApp</span><span>(11) 95555-0123</span></div>
+      <div><span>Instagram</span><span>@zallu.joias</span></div>
+      <div><span>Prazo médio</span><span>10 a 20 dias úteis</span></div>
+      <div><span>Envio</span><span>Para todo o Brasil</span></div>
+    </div>
+  </div>
+  <div id="formbox">
+    <form id="form">
+      <label for="nome">Seu nome<input id="nome" required autocomplete="name"></label>
+      <label for="tipo">Tipo de peça<select id="tipo"><option>Anel</option><option>Brinco</option><option>Colar</option><option>Pulseira</option><option>Ainda não sei</option></select></label>
+      <label for="ideia">Conte sua ideia<textarea id="ideia" required placeholder="Ex.: um anel fino em prata, aro 16, com uma pedra pequena"></textarea></label>
+      <button class="btn full" type="submit">Enviar pedido</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>ZALLU · joias artesanais</span><span>WhatsApp (11) 95555-0123 · @zallu.joias</span></div></footer>
+
+<script>
+{
+const G='var(--gold)';
+const pieces=[
+ {n:'Anel Grão',t:'Anéis',m:'Prata 950',p:'R$ 189',d:'ring',v:0},
+ {n:'Brinco Gota',t:'Brincos',m:'Prata com banho de ouro',p:'R$ 159',d:'drop',v:0},
+ {n:'Colar Semente',t:'Colares',m:'Prata 950',p:'R$ 229',d:'neck',v:0},
+ {n:'Pulseira Elo Fino',t:'Pulseiras',m:'Prata 950',p:'R$ 249',d:'brace',v:0},
+ {n:'Anel Duna',t:'Anéis',m:'Latão martelado',p:'R$ 139',d:'ring',v:1},
+ {n:'Argola Lua',t:'Brincos',m:'Prata 950',p:'R$ 179',d:'hoop',v:0},
+ {n:'Colar Pedra Fumê',t:'Colares',m:'Prata e quartzo fumê',p:'R$ 289',d:'neck',v:1},
+ {n:'Bracelete Rio',t:'Pulseiras',m:'Latão martelado',p:'R$ 199',d:'brace',v:1}
+];
+const draw={
+ ring:v=>`<ellipse cx="100" cy="132" rx="58" ry="16" fill="#000" opacity=".08"/><ellipse cx="100" cy="112" rx="50" ry="${v?40:44}" fill="none" stroke="${G}" stroke-width="${v?11:7}"/><ellipse cx="100" cy="112" rx="50" ry="${v?40:44}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="40 300" transform="rotate(-30 100 112)"/>${v?'':'<circle cx="100" cy="66" r="11" fill="#8a6a52" stroke="'+G+'" stroke-width="3"/><circle cx="96" cy="62" r="3" fill="#fff" opacity=".6"/>'}`,
+ drop:()=>[70,130].map(x=>`<path d="M${x} 40v28" stroke="${G}" stroke-width="3" fill="none"/><circle cx="${x}" cy="38" r="6" fill="none" stroke="${G}" stroke-width="3"/><path d="M${x} 70c-16 22-20 36-20 48a20 20 0 0 0 40 0c0-12-4-26-20-48z" fill="${G}"/><path d="M${x-8} 112a10 10 0 0 0 8 12" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>`).join(''),
+ hoop:()=>[66,134].map(x=>`<circle cx="${x}" cy="110" r="32" fill="none" stroke="${G}" stroke-width="6"/><path d="M${x-22} 88a32 32 0 0 1 20-10" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join(''),
+ neck:v=>`<path d="M30 30C40 110 70 140 100 140S160 110 170 30" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="5 3"/>${v?`<path d="M100 140l-12 14 12 30 12-30z" fill="#6b5a52" stroke="${G}" stroke-width="3"/><path d="M96 152l4 20" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`:`<ellipse cx="100" cy="158" rx="11" ry="16" fill="${G}"/><path d="M95 148q-3 8 0 16" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>`}<circle cx="100" cy="140" r="4" fill="none" stroke="${G}" stroke-width="2"/>`,
+ brace:v=>v?`<ellipse cx="100" cy="140" rx="70" ry="14" fill="#000" opacity=".08"/><path d="M38 118a62 40 0 1 1 124 0" fill="none" stroke="${G}" stroke-width="14" stroke-linecap="round"/><path d="M50 96a56 34 0 0 1 60-30" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>`:Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<ellipse cx="${(100+62*Math.cos(a)).toFixed(1)}" cy="${(110+38*Math.sin(a)).toFixed(1)}" rx="7" ry="4.5" fill="none" stroke="${G}" stroke-width="2.5" transform="rotate(${(a*57.3+90).toFixed(0)} ${(100+62*Math.cos(a)).toFixed(1)} ${(110+38*Math.sin(a)).toFixed(1)})"/>`}).join('')
+};
+const cats=['Todas','Anéis','Brincos','Colares','Pulseiras'];
+let cur='Todas';
+const f=document.getElementById('filters'),g=document.getElementById('grid');
+const render=()=>{
+ f.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ g.innerHTML=pieces.filter(p=>cur==='Todas'||p.t===cur).map(p=>`<article class="card"><div class="img"><svg viewBox="0 0 200 200" aria-hidden="true">${draw[p.d](p.v)}</svg></div><h3>${p.n}</h3><div class="meta"><span>${p.m}</span><span class="price">${p.p}</span></div></article>`).join('');
+};
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render()}});
+render();
+
+const steps=[
+ ['Desenho','A ideia começa no papel, com medidas e o jeito que a peça vai cair no corpo.',`<rect x="40" y="18" width="120" height="86" fill="none" stroke="${G}" stroke-width="2"/><circle cx="90" cy="60" r="22" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 4"/><path d="M150 100l40-60 8 6-40 60z" fill="${G}"/>`],
+ ['Metal','A prata ou o latão é serrado, laminado e esticado até virar fio ou chapa.',`<rect x="30" y="70" width="140" height="18" rx="2" fill="${G}"/><path d="M60 70V40h80v30" fill="none" stroke="${G}" stroke-width="2"/><path d="M80 40V20M120 40V20" stroke="${G}" stroke-width="2"/>`],
+ ['Forma','Com martelo, alicate e maçarico, o metal ganha curva, textura e solda.',`<ellipse cx="100" cy="76" rx="34" ry="26" fill="none" stroke="${G}" stroke-width="7"/><path d="M148 20l26 26-10 10-26-26z" fill="${G}"/><path d="M146 40l-28 28" stroke="${G}" stroke-width="4"/>`],
+ ['Acabamento','Lixa, polimento e o banho, quando tem. Depois a peça vai para o saquinho.',`<path d="M100 18l10 28 28 10-28 10-10 28-10-28-28-10 28-10z" fill="${G}"/><circle cx="40" cy="30" r="3" fill="${G}"/><circle cx="162" cy="92" r="4" fill="${G}"/><circle cx="150" cy="26" r="2.5" fill="${G}"/>`]
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><svg viewBox="0 0 200 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* hero scene: brown linen, a chain draped from the top right, pendant, ring and earrings resting */
+let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+let weave='';for(let y=0;y<760;y+=6)weave+=`<path d="M0 ${y}H1200" stroke="#fff" stroke-opacity="${(.015+rnd()*.025).toFixed(3)}"/>`;
+for(let x=0;x<1200;x+=7)weave+=`<path d="M${x} 0V760" stroke="#000" stroke-opacity="${(.02+rnd()*.03).toFixed(3)}"/>`;
+const chain=[];for(let i=0;i<=46;i++){const t=i/46,x=760+t*420,y=-10+Math.sin(t*Math.PI)*400+t*40;chain.push([x,y])}
+const links=chain.map(([x,y],i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="3.6" fill="none" stroke="url(#gold)" stroke-width="2.4" transform="rotate(${i%2?60:-20} ${x.toFixed(1)} ${y.toFixed(1)})"/>`).join('');
+const low=chain[23];
+document.getElementById('scene').innerHTML=`<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c48e"/><stop offset="1" stop-color="#a87b43"/></linearGradient><radialGradient id="glow" cx=".72" cy=".55" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="760" fill="var(--field)"/>${weave}<rect width="1200" height="760" fill="url(#glow)"/>
+<path d="M560 760C640 600 820 560 1200 520V760z" fill="#000" opacity=".12"/>
+<g class="sway">${links}<path d="M${low[0]} ${low[1]+4}v22" stroke="url(#gold)" stroke-width="2.4"/><ellipse cx="${low[0]+10}" cy="${low[1]+78}" rx="22" ry="8" fill="#000" opacity="0"/><path d="M${low[0]} ${low[1]+26}c-22 30-28 48-28 62a28 28 0 0 0 56 0c0-14-6-32-28-62z" fill="url(#gold)"/><path d="M${low[0]-14} ${low[1]+82}a16 16 0 0 0 10 18" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/></g>
+<ellipse cx="880" cy="652" rx="84" ry="16" fill="#000" opacity=".22"/><ellipse cx="880" cy="616" rx="72" ry="30" fill="none" stroke="url(#gold)" stroke-width="12"/><path d="M820 606a70 28 0 0 1 60-20" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none"/><circle cx="880" cy="588" r="13" fill="#7a5a44" stroke="url(#gold)" stroke-width="4"/><circle cx="875" cy="583" r="3.5" fill="#fff" opacity=".6"/>
+${[[1040,620],[1100,650]].map(([x,y])=>`<ellipse cx="${x+6}" cy="${y+40}" rx="30" ry="7" fill="#000" opacity=".2"/><circle cx="${x}" cy="${y}" r="26" fill="none" stroke="url(#gold)" stroke-width="5"/><path d="M${x-18} ${y-18}a26 26 0 0 1 16-8" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join('')}`;
+
+/* about: the bench, a ring mandrel and tools from above */
+document.getElementById('bench').innerHTML=`<rect width="400" height="400" fill="var(--field)"/><path d="M0 300L400 250V400H0z" fill="#000" opacity=".15"/>
+<path d="M60 250L300 120l14 22L80 280z" fill="url(#gold)"/><path d="M70 256L300 128" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<path d="M${110+i*30} ${226-i*16}l6 10" stroke="#3a281e" stroke-width="2"/>`).join('')}
+<ellipse cx="190" cy="186" rx="16" ry="26" fill="none" stroke="#efe0c8" stroke-width="7" transform="rotate(-28 190 186)"/>
+<path d="M250 320l90-60" stroke="#c9b6a3" stroke-width="5" stroke-linecap="round"/><path d="M330 268l28-18 8 12-28 18z" fill="#c9b6a3"/>
+<circle cx="110" cy="110" r="5" fill="url(#gold)"/><circle cx="130" cy="96" r="3" fill="url(#gold)"/><circle cx="96" cy="88" r="2.5" fill="url(#gold)"/>`;
+
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('nome').value.trim().split(' ')[0];
+ const box=document.getElementById('formbox');
+ const d=document.createElement('div');d.className='ok';
+ const h=document.createElement('h3');h.textContent='Obrigada, '+n+'!';
+ const p=document.createElement('p');p.style.marginTop='8px';p.textContent='Seu pedido foi anotado aqui na página. Para falar direto com o ateliê, chame no WhatsApp (11) 95555-0123.';
+ d.append(h,p);box.replaceChildren(d);
+});
+}
+</script>
